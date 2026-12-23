@@ -153,3 +153,5 @@ mysql -u <user> -p < Sql/amazon_financial_analysis.sql
 
 Shivaum Shekhar Sharma
 B.Tech Computer Science & Engineering (Data Science), Manipal Institute of Technology, Bengaluru
+
+Assisted by Claude.

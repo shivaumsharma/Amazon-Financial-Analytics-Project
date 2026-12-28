@@ -267,6 +267,8 @@ pip install -r requirements-dev.txt
 python -m pytest
 ```
 
+GitHub also runs them on every pull request.
+
 ## Project layout
 
 ```

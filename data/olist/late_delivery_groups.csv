@@ -1,0 +1,5 @@
+Window,Group,Customers,Repeat_90d,Reviewed,Low_Reviews,Avg_Order_Value_BRL,Avg_Freight_BRL,Sao_Paulo_Share_Pct,Avg_Promised_Days
+All first orders,On time,67525,789,67132,6348,135.442,21.896,42.448,23.832
+All first orders,Late,5207,41,5084,3324,151.15,25.494,24.006,23.618
+Within 5 days of the promise,On time,4911,48,4872,663,131.837,21.543,40.623,20.816
+Within 5 days of the promise,Late,2088,15,2054,902,142.498,24.255,30.603,22.727

@@ -1,0 +1,5 @@
+Window,Outcome,On_Time_Pct,Late_Pct,Difference_Pts,CI_Low_Pts,CI_High_Pts,P_Value
+Within 5 days of the promise,Ordered again in 90 days,0.9774,0.7184,-0.259,-0.7139,0.1959,0.2939
+Within 5 days of the promise,Review of 1 or 2 stars,13.6084,43.9143,30.3059,27.9536,32.6582,0.0
+All first orders,Ordered again in 90 days,1.1685,0.7874,-0.3811,-0.6344,-0.1277,0.0126
+All first orders,Review of 1 or 2 stars,9.456,65.3816,55.9256,54.5992,57.2519,0.0

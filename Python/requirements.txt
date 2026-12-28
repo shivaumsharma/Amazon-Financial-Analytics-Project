@@ -1,7 +1,9 @@
-streamlit
+streamlit>=1.50
 pandas
 numpy
 matplotlib
 plotly
 scikit-learn
 openpyxl
+scipy
+statsmodels

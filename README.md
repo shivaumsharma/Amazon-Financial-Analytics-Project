@@ -234,7 +234,7 @@ The sensitivity table shows the 2027 margin for different AWS growth rates and A
 
 ## Power BI
 
-[`Powerbi/BUILD_GUIDE.md`](Powerbi/BUILD_GUIDE.md) explains how to build the quarterly and cohort pages, with ready tables, measures and the numbers to check. The [PDF of the older report](Powerbi/Amazon_BI_Work.pdf) is out of date for 2024 and will be replaced.
+[`Powerbi/BUILD_GUIDE.md`](Powerbi/BUILD_GUIDE.md) explains how to build the quarterly and cohort pages, with ready tables, measures and the numbers to check.
 
 ## Run it
 

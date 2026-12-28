@@ -52,10 +52,10 @@ Yearly results with a year filter, two forecast models, an outlier check, a writ
 | --- | --- | --- |
 | Last year plus growth (picked) | 1.7% | 3.4% |
 | Seasonal line | 1.8% | 4.8% |
-| Holt Winters | 3.1% | 5.0% |
+| Holt Winters | 3.5% | 3.6% |
 | Straight line, no seasons | 7.9% | 5.7% |
 
-Every model was too low by mid 2026, because growth sped up.
+Every model was too low by mid 2026, because growth sped up. With so few quarters, the Holt Winters score depends a lot on how the model is set up, so read it with care.
 
 ![Forecast against reported revenue](Screenshots/forecast_comparison.png)
 
@@ -237,6 +237,8 @@ The sensitivity table shows the 2027 margin for different AWS growth rates and A
 [`Powerbi/BUILD_GUIDE.md`](Powerbi/BUILD_GUIDE.md) explains how to build the quarterly and cohort pages, with ready tables, measures and the numbers to check. The [PDF of the older report](Powerbi/Amazon_BI_Work.pdf) is out of date for 2024 and will be replaced.
 
 ## Run it
+
+You need Python 3.11 or newer.
 
 ```bash
 git clone https://github.com/shivaumsharma/Amazon-Financial-Analytics-Project.git

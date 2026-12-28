@@ -1,9 +1,9 @@
 streamlit>=1.50
-pandas
-numpy
+pandas==2.3.3
+numpy==2.3.4
 matplotlib
 plotly
 scikit-learn
 openpyxl
 scipy
-statsmodels
+statsmodels==0.15.0

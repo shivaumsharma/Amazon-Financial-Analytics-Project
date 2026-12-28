@@ -4,7 +4,7 @@ import pytest
 
 from quarterly import (
     MODELS, add_quarterly_metrics, backtest, build_peer_quarters, compare_models, detect_quarterly_anomalies,
-    next_quarters, robust_z, same_quarter_growth,
+    holt_winters, next_quarters, robust_z, same_quarter_growth,
 )
 from score_forecasts import build as build_scores
 
@@ -78,6 +78,13 @@ def test_reported_forecast_errors(amazon, later):
     assert best["Backtest_MAPE"] == pytest.approx(1.67, abs=0.01)
     assert best["Holdout_MAPE"] == pytest.approx(3.38, abs=0.01)
     assert paths[best["Model"]][:4].sum() / 1000 == pytest.approx(708.1, abs=0.1)
+
+
+def test_holt_winters_does_not_jump_on_rounding_noise(amazon):
+    y = amazon["Total_Revenue"].to_numpy(dtype=float)
+    noise = np.random.default_rng(0)
+    scores = [backtest(y * (1 + 1e-12 * noise.standard_normal(len(y))), holt_winters) for _ in range(5)]
+    assert scores == pytest.approx([3.511] * 5, abs=0.005)
 
 
 def test_saved_scores_are_current(root):

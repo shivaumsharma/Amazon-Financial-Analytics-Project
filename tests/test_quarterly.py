@@ -6,6 +6,7 @@ from quarterly import (
     MODELS, add_quarterly_metrics, backtest, build_peer_quarters, compare_models, detect_quarterly_anomalies,
     next_quarters, robust_z, same_quarter_growth,
 )
+from score_forecasts import build as build_scores
 
 
 def test_growth_and_rolling_sums(amazon):
@@ -77,6 +78,11 @@ def test_reported_forecast_errors(amazon, later):
     assert best["Backtest_MAPE"] == pytest.approx(1.67, abs=0.01)
     assert best["Holdout_MAPE"] == pytest.approx(3.38, abs=0.01)
     assert paths[best["Model"]][:4].sum() / 1000 == pytest.approx(708.1, abs=0.1)
+
+
+def test_saved_scores_are_current(root):
+    saved = pd.read_csv(root / "data" / "forecast_scores.csv")
+    pd.testing.assert_frame_equal(saved, build_scores(), atol=0.02)
 
 
 def test_next_quarters_cross_the_year():

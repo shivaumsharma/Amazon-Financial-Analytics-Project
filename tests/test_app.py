@@ -1,3 +1,7 @@
+import os
+import subprocess
+import sys
+
 import pytest
 from streamlit.testing.v1 import AppTest
 
@@ -43,3 +47,16 @@ def test_sample_size_slider(root):
     app.slider[0].set_value(80).run()
     assert not app.exception
     assert any("Big enough" in message.value for message in app.success)
+
+
+def test_new_pages_do_not_load_slow_packages(root):
+    code = """
+import sys
+from streamlit.testing.v1 import AppTest
+for page in ("quarterly_analysis", "customer_analytics"):
+    assert not AppTest.from_file(f"Python/views/{page}.py", default_timeout=60).run().exception
+print([name for name in ("statsmodels", "scipy", "sklearn") if name in sys.modules])
+"""
+    env = {**os.environ, "PYTHONPATH": "Python"}
+    done = subprocess.run([sys.executable, "-c", code], cwd=root, env=env, capture_output=True, text=True)
+    assert done.stdout.strip().endswith("[]"), done.stdout + done.stderr

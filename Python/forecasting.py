@@ -17,11 +17,13 @@ def forecast_revenue(df, future_years=None):
     linear_predictions = linear_model.predict(future_years)
 
     poly_features = PolynomialFeatures(degree=2)
-    X_poly = poly_features.fit_transform(X)
+    # Years are centred first. Raw years squared are too large for a stable fit in newer scikit-learn
+    centre = df["Year"].mean()
+    X_poly = poly_features.fit_transform(X - centre)
     poly_model = LinearRegression()
     poly_model.fit(X_poly, y)
     poly_r2 = r2_score(y, poly_model.predict(X_poly))
-    poly_predictions = poly_model.predict(poly_features.transform(future_years))
+    poly_predictions = poly_model.predict(poly_features.transform(future_years - centre))
 
     forecast_df = future_years.copy()
     forecast_df["Linear_Forecast"] = linear_predictions

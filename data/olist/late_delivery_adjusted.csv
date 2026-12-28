@@ -1,0 +1,5 @@
+Window,Outcome,Customers,Adjusted_Diff,CI_Low,CI_High,P_Value
+All first orders,repeat_90d,72732,-0.002693,-0.005346,-4e-05,0.046626
+All first orders,low_review,72216,0.548003,0.534481,0.561525,0.0
+Within 5 days of the promise,repeat_90d,6999,-0.001917,-0.006555,0.002722,0.417984
+Within 5 days of the promise,low_review,6926,0.291247,0.267436,0.315058,0.0

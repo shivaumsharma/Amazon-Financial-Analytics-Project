@@ -4,6 +4,7 @@ from forecasting import *
 from kpi_engine import *
 from anomaly_detection import detect_anomalies_multi
 from indian_comparison import load_indian_data, company_growth_summary
+from quarterly import add_quarterly_metrics, compare_models, detect_quarterly_anomalies, load_quarterly
 
 
 df = load_data("data/Amazon_raw_data.xlsx")
@@ -41,3 +42,12 @@ for column, result_df in anomaly_results.items():
 
 indian_df = load_indian_data("data/indian_market_comparison.csv")
 print(company_growth_summary(indian_df))
+
+quarters = add_quarterly_metrics(load_quarterly("data/amazon_quarterly.csv"))
+for column, result_df in detect_quarterly_anomalies(quarters).items():
+    flagged = result_df[result_df["Is_Anomaly"]]
+    print(f"Quarterly anomalies in {column}: {flagged['Quarter'].tolist() if not flagged.empty else 'none'}")
+
+later = load_quarterly("data/amazon_quarterly_holdout.csv")
+model_scores, _ = compare_models(quarters["Total_Revenue"], later["Total_Revenue"])
+print(model_scores.round(2))

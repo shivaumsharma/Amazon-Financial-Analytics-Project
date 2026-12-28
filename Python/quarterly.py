@@ -1,4 +1,6 @@
 """Quarterly metrics, anomaly detection and forecasting. Amazon figures are USD millions."""
+from itertools import product
+
 import numpy as np
 import pandas as pd
 
@@ -134,11 +136,21 @@ def holt_winters(y, horizon):
     # Imported here so the other pages do not pay for loading statsmodels
     from statsmodels.tsa.holtwinters import ExponentialSmoothing
 
+    y = np.asarray(y, dtype=float)
+    scale = y.mean()
+    y = y / scale
+    level = y[:SEASON].mean()
+    trend = (y[SEASON:2 * SEASON].mean() - level) / SEASON
     model = ExponentialSmoothing(
-        np.asarray(y, dtype=float), trend="add", seasonal="mul", seasonal_periods=SEASON,
-        initialization_method="estimated",
+        y, trend="add", seasonal="mul", seasonal_periods=SEASON, initialization_method="estimated",
     )
-    return np.asarray(model.fit().forecast(horizon))
+    # A single start can stop at a poor fit, and which one it finds changes with the processor.
+    # Several fixed starts, keeping the smallest squared error, give the same answer everywhere.
+    fits = [
+        model.fit(use_brute=False, start_params=np.r_[a, a * b, (1 - a) * c, level, trend, y[:SEASON] / level])
+        for a, b, c in product((0.2, 0.8), repeat=3)
+    ]
+    return np.asarray(min(fits, key=lambda fit: fit.sse).forecast(horizon)) * scale
 
 
 MODELS = {

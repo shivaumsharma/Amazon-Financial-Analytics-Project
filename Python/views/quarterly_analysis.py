@@ -11,7 +11,6 @@ from quarterly import (
     ROBUST_THRESHOLD,
     add_quarterly_metrics,
     build_peer_quarters,
-    compare_models,
     detect_quarterly_anomalies,
     load_quarterly,
     next_quarters,
@@ -26,11 +25,6 @@ def load_all():
     later = load_quarterly(DATA_DIR / "amazon_quarterly_holdout.csv")
     peers = build_peer_quarters(amazon, load_quarterly(DATA_DIR / "indian_quarterly.csv"))
     return amazon, later, peers
-
-
-@st.cache_data
-def score_models(train, actual):
-    return compare_models(train, actual)
 
 
 amazon, later, peers = load_all()
@@ -116,8 +110,10 @@ st.markdown(
 # ---------------------------------------------------------------------------
 st.header("Revenue forecast, tested on quarters the models never saw")
 train, actual = amazon["Total_Revenue"].tolist(), later["Total_Revenue"].tolist()
-scores, paths = score_models(train, actual)
+# Scored ahead of time by Python/score_forecasts.py, because loading statsmodels is slow on a small server
+scores = pd.read_csv(DATA_DIR / "forecast_scores.csv")
 best = scores.iloc[0]
+path = MODELS[best["Model"]](train, len(actual))
 m1, m2 = st.columns(2)
 m1.metric("Average miss in the backtest", f"{best['Backtest_MAPE']:.1f}%")
 m2.metric(f"Average miss, {later['Quarter'].iloc[0]} to {later['Quarter'].iloc[-1]}", f"{best['Holdout_MAPE']:.1f}%")
@@ -127,7 +123,7 @@ fig.add_scatter(x=amazon["Quarter"], y=amazon["Total_Revenue"] / 1000, name="Rep
                 mode="lines+markers", line=dict(color=BLUE, width=2), marker=dict(size=7), hovertemplate="$%{y:.1f}B")
 fig.add_scatter(x=later["Quarter"], y=later["Total_Revenue"] / 1000, name="Reported later", mode="lines+markers",
                 line=dict(color=AQUA, width=2), marker=dict(size=8), hovertemplate="$%{y:.1f}B")
-fig.add_scatter(x=later["Quarter"], y=paths[best["Model"]] / 1000, name="Forecast", mode="lines+markers",
+fig.add_scatter(x=later["Quarter"], y=path / 1000, name="Forecast", mode="lines+markers",
                 line=dict(color=ORANGE, width=2, dash="dash"), marker=dict(size=8, symbol="diamond"),
                 hovertemplate="$%{y:.1f}B")
 st.plotly_chart(tidy(fig.update_layout(title="Forecast made with data up to Q4 2024"), "Revenue ($B)"), width="stretch")

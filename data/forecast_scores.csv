@@ -1,0 +1,5 @@
+Model,Backtest_MAPE,Holdout_MAPE
+Last year plus growth,1.6718,3.3777
+Seasonal line,1.8291,4.777
+Holt-Winters,3.1035,5.05
+"Straight line, no seasons",7.9165,5.7134
